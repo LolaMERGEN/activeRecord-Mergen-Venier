@@ -36,8 +36,8 @@ public class DBConnection {
         return instance;
     }
 
-    public static synchronized void setNom(String nomBD) throws SQLException {
-        if (nomBD==null && nomBD!=dbName){
+    public static synchronized void setNomDB(String nomBD) throws SQLException { //J'ai changé le nom de la classe SetNom
+        if (nomBD!=null && !nomBD.equals(dbName)){ //J'ai changé nomBD == null && nomBD != dbName
             dbName=nomBD;
             instance=null;
         }
