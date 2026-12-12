@@ -35,6 +35,14 @@ public class Personne {
         return prenom;
     }
 
+    public void setNom(String nom) {
+        this.nom = nom;
+    }
+
+    public void setPrenom(String prenom) {
+        this.prenom = prenom;
+    }
+
 
     public static List<Personne> findAll() throws SQLException {
         List<Personne> personnes = new ArrayList<>();
@@ -103,7 +111,7 @@ public class Personne {
         Connection connect = DBConnection.getConnection();
 
         PreparedStatement prep = connect.prepareStatement(
-                "CREATE TABLE Personne (" +
+                "CREATE TABLE IF NOT EXISTS personne (" +
                         "id INT NOT NULL AUTO_INCREMENT PRIMARY KEY, " +
                         "nom VARCHAR(40) NOT NULL, " +
                         "prenom VARCHAR(40) NOT NULL)"
@@ -116,7 +124,7 @@ public class Personne {
         Connection connect = DBConnection.getConnection();
 
         PreparedStatement prep = connect.prepareStatement(
-                "DROP TABLE Personne"
+                "DROP TABLE IF EXISTS personne"
         );
 
         prep.executeUpdate();
@@ -126,7 +134,7 @@ public class Personne {
         Connection connect = DBConnection.getConnection();
 
         PreparedStatement prep = connect.prepareStatement(
-                "DELETE FROM Personne WHERE id = ?"
+                "DELETE FROM personne WHERE id = ?"
         ); //Supprime la personne sur laquelle la méthode est appelée de part son id
 
         prep.setInt(1, this.id); //On remplace le "?" par l'id de la personne
@@ -141,7 +149,7 @@ public class Personne {
 
         if (this.id == -1) { //la personne n'existe pas encore dans la table
             PreparedStatement prep = connect.prepareStatement(
-                    "INSERT INTO Personne (nom, prenom) VALUES (?, ?)",
+                    "INSERT INTO personne (nom, prenom) VALUES (?, ?)",
                     PreparedStatement.RETURN_GENERATED_KEYS //demande à JDBC de récupérer l'identifiant généré automatiquement par la base
             ); //ajoute une nouvelle ligne dans la table
 
@@ -157,7 +165,7 @@ public class Personne {
 
         } else {
             PreparedStatement prep = connect.prepareStatement(
-                    "UPDATE Personne SET nom = ?, prenom = ? WHERE id = ?"
+                    "UPDATE personne SET nom = ?, prenom = ? WHERE id = ?"
             ); //Modifie le nom et le prenom de la personne
 
             prep.setString(1, this.nom); //Remplace le premier "?" par le nom de la personne
