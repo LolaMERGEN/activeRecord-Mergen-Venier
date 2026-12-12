@@ -28,8 +28,8 @@ class DBConnectionTest {
 
     @Test
     void setNomTest() throws SQLException {
-        DBConnection.setNom("base2");
+        DBConnection.setNomDB("base2");
         Connection connexion3 = DBConnection.getConnection();
-       assertEquals(connexion3, connexion1);
+        assertNotEquals(connexion1, connexion3); //J'ai changé assetEquals(connexion3, connexion1)
     }
 }
