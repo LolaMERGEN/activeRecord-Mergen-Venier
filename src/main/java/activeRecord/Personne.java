@@ -1,4 +1,4 @@
-package org.example;
+package activeRecord;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -44,8 +44,8 @@ public class Personne {
     }
 
 
-    public static List<Personne> findAll() throws SQLException {
-        List<Personne> personnes = new ArrayList<>();
+    public static ArrayList<Personne> findAll() throws SQLException {
+        ArrayList<Personne> personnes = new ArrayList<>();
 
         Connection connect = DBConnection.getConnection();
         PreparedStatement prep = connect.prepareStatement("SELECT * FROM personne"); //recup toutes les colonnes de toutes les lignes de la table personne
@@ -84,8 +84,8 @@ public class Personne {
         return null;
     }
 
-    public static List<Personne> findByName(String nom) throws SQLException {
-        List<Personne> personnes = new ArrayList<>(); //On crée une liste car plusieurs personnes peuvent avoir le même nom contrairement à l'id
+    public static ArrayList<Personne> findByName(String nom) throws SQLException {
+        ArrayList<Personne> personnes = new ArrayList<>(); //On crée une liste car plusieurs personnes peuvent avoir le même nom contrairement à l'id
 
         Connection connect = DBConnection.getConnection();
         PreparedStatement prep = connect.prepareStatement(
